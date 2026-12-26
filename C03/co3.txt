@@ -1,0 +1,13 @@
+SELECT
+    b.id AS book_id,
+    b.title,
+    COUNT(l.id) AS active_loan_count
+FROM books b
+LEFT JOIN loans l
+    ON b.id = l.book_id
+    AND l.returned_at IS NULL
+GROUP BY
+    b.id,
+    b.title
+ORDER BY
+    b.id;

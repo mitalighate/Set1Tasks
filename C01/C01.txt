@@ -1,0 +1,26 @@
+import java.util.*;
+class  Task1
+{
+	public static void main(String args[]){
+		System.out.println(totalFineCents(List.of(0,2,3,7,9)));
+		System.out.println(totalFineCents(List.of()));
+		System.out.println(totalFineCents(List.of(0,365));
+	}
+	static long totalFineCents(List<Integer> daysLate){
+		long sum=0;
+		if(daysLate==null) return 0;
+		for(Integer day:daysLate){
+			if (day<=2)
+			{
+				sum+=0;
+			}
+			else if(day>7){
+				sum+=250+(day-7)*100;
+			}
+			else{
+				sum+=(day-2)*50;
+			}
+		}
+		return sum;
+	}
+}
